@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rota sombreada no campus em 3D · DCA3702</title>
+<style>
+:root{--tinta:#1d2b33;--fundo:#eef2f4;--sol:#e8a317;--sombra:#1f7a5c;--borda:#cfd8dc}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--tinta);background:var(--fundo);display:flex;min-height:100vh}
+aside{width:360px;padding:24px;background:#fff;border-right:1px solid var(--borda);overflow:auto;max-height:100vh}
+h1{font:700 1.5rem/1.2 Georgia,serif;margin:0 0 .5rem}h2{font-size:1rem;margin:1.5rem 0 .5rem}
+p{margin:.25rem 0 .75rem;max-width:60ch}label{display:block;margin:.6rem 0 .1rem;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--sombra)}.legenda{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--sol),var(--sombra));margin:.25rem 0}
+.leg{display:flex;justify-content:space-between;font-size:.85rem}
+table{border-collapse:collapse;width:100%;font-size:.85rem}th,td{padding:4px 6px;border-bottom:1px solid var(--borda);text-align:right}th:first-child{text-align:left}
+main{flex:1;padding:16px;min-width:0;position:relative}canvas{width:100%;height:calc(100vh - 32px);background:#dfe9ef;border:1px solid var(--borda);border-radius:6px;cursor:crosshair;display:block;touch-action:none}
+.nota{font-size:.85rem;color:#52646d}button{font:inherit;padding:4px 12px;border:1px solid var(--borda);border-radius:6px;background:#fff;cursor:pointer}
+#erro[hidden]{display:none}#erro{position:absolute;inset:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem}
+.vistas{display:flex;gap:4px;padding:4px;margin:0 0 1.25rem;background:#e3eaee;border-radius:999px}
+.vistas a{flex:1;text-align:center;padding:8px 14px;border-radius:999px;font-weight:600;text-decoration:none;color:#33505e;transition:background .15s,color .15s}
+.vistas a:hover{background:#fff;color:var(--tinta)}
+.vistas a[aria-current=page]{background:var(--sombra);color:#fff;cursor:default}
+.vistas a:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:800px){body{flex-direction:column}aside{width:100%;max-height:none}canvas{height:70vh}}
+</style>
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.js"}}</script></head><body>
+<aside>
+<nav class="vistas" aria-label="Alternar visualização"><a href="index.html">Mapa 2D</a><a href="3d.html" aria-current="page">Mapa 3D</a></nav>
+<h1>Rota sombreada em 3D</h1>
+<p>Mesmos dados e algoritmos da <a href="index.html">versão 2D</a>, agora com prédios em altura e o sol na posição real. Dados de <span id="dia"></span>.</p>
+<p id="dica"><strong>Clique no mapa para definir a origem.</strong> Arraste para girar, role para dar zoom.</p>
+<h2>Parâmetros</h2>
+<label for="hora">Horário: <span id="horaTxt">9h</span></label><input id="hora" type="range" min="0" max="2" step="1" value="0">
+<p class="nota" id="solTxt"></p>
+<label for="alfa">Peso do sol (α): <span id="alfaTxt">2.0</span></label><input id="alfa" type="range" min="0" max="6" step="0.1" value="2">
+<p class="nota">custo = comprimento × (1 + α × fração ao sol). Com α = 0, a rota é a mais curta.</p>
+<label><input id="verSombra" type="checkbox" checked> Sombras calculadas (usadas no custo)</label>
+<label><input id="sombra3d" type="checkbox"> Sombra 3D da luz (apenas visual)</label>
+<div class="legenda"></div><div class="leg"><span>sol</span><span>sombra</span></div>
+<h2>Nós explorados</h2>
+<label><input type="radio" name="alg" value="dij" checked> Dijkstra</label><label><input type="radio" name="alg" value="ast"> A*</label>
+<p><button id="anim" type="button">Repetir animação</button></p>
+<div id="res" hidden><h2>Comparação</h2>
+<table><thead><tr><th></th><td>Distância</td><td>Ao sol</td><td>Nós Dijkstra</td><td>Nós A*</td></tr></thead><tbody id="corpo"></tbody></table>
+<p class="nota">Rota vermelha: mais curta. Rota azul: mais sombreada. Pontos azuis: nós explorados.</p></div>
+<p class="nota">Dados do mapa © colaboradores do OpenStreetMap. Prédios sem altura no OSM aparecem com 6 m. Árvores e matas entram no custo, mas não são desenhadas.</p>
+</aside><main><canvas id="cena" aria-label="Mapa 3D do campus com rotas"></canvas><p id="erro" hidden>Seu navegador não conseguiu iniciar o WebGL. Use a <a href="index.html">versão 2D</a>.</p></main>
+<script src="js/algoritmos.js"></script><script type="module" src="js/app3d.js"></script></body></html>
