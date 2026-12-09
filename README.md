@@ -6,19 +6,19 @@ Projeto final de DCA3702 (Algoritmos e Estrutura de Dados II, UFRN), semanas 7 a
 
 | Item | Link |
 | --- | --- |
-| Página web interativa 2D (GitHub Pages) | https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/ |
-| Página web interativa 3D (GitHub Pages) | https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/3d.html |
+| Página web interativa 2D (GitHub Pages) | https://brenodantass.github.io/rota-sombra/index.html |
+| Página web interativa 3D (GitHub Pages) | https://brenodantass.github.io/rota-sombra/3d.html |
 | Vídeo de apresentação (até 15 min) | https://youtu.be/LINK-DO-VIDEO |
 
 > Substituir os links acima depois de publicar a página e enviar o vídeo.
 
 ## Integrantes
 
-| Nome completo | Matrícula | Participação no trabalho |
-| --- | --- | --- |
-| Breno Gustavo de Araujo Dantas | (preencher) | (preencher) |
-| Letícia Cibele Lima do Nascimento | (preencher) | (preencher) |
-| Maria Luiza da Costa Barbosa | (preencher) | (preencher) |
+| Nome completo | Matrícula |
+| --- | --- |
+| Breno Gustavo de Araujo Dantas |  20240078604 | 
+| Letícia Cibele Lima do Nascimento | 20240078589 |
+| Maria Luiza da Costa Barbosa | 20240079094 |
 
 ## Descrição do problema
 
