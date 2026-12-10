@@ -8,7 +8,7 @@ Projeto final de DCA3702 (Algoritmos e Estrutura de Dados II, UFRN), semanas 7 a
 | --- | --- |
 | Página web interativa 2D (GitHub Pages) | https://brenodantass.github.io/rota-sombra/index.html |
 | Página web interativa 3D (GitHub Pages) | https://brenodantass.github.io/rota-sombra/3d.html |
-| Vídeo de apresentação (até 15 min) | https://youtu.be/LINK-DO-VIDEO |
+| Vídeo de apresentação (até 15 min) | https://youtu.be/6o6JmtJ_p5E?si=74hATtsXmR8mvwDA |
 
 > Substituir os links acima depois de publicar a página e enviar o vídeo.
 
